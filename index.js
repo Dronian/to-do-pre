@@ -22,6 +22,7 @@ function createItem(item) {
   const textElement = clone.querySelector(".to-do__item-text");
   const deleteButton = clone.querySelector(".to-do__item-button_type_delete");
   const duplicateButton = clone.querySelector(".to-do__item-button_type_duplicate");
+  const editButton = clone.querySelector(".to-do__item-button_type_edit");
 
   textElement.textContent = item;
 
@@ -33,6 +34,16 @@ function createItem(item) {
   duplicateButton.addEventListener("click", () => {
     const newItem = createItem(textElement.textContent);
     listElement.prepend(newItem);
+    saveTasks(getTasksFromDOM());
+  });
+
+  editButton.addEventListener("click", () => {
+    textElement.setAttribute("contenteditable", "true");
+    textElement.focus();
+  });
+
+  textElement.addEventListener("blur", () => {
+    textElement.setAttribute("contenteditable", "false");
     saveTasks(getTasksFromDOM());
   });
 
