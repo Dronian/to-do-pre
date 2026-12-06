@@ -12,7 +12,8 @@ const formElement = document.querySelector(".to-do__form");
 const inputElement = document.querySelector(".to-do__input");
 
 function loadTasks() {
-  return initialTasks;
+  const savedTasks = JSON.parse(localStorage.getItem("tasks"));
+  return savedTasks ? savedTasks : initialTasks;
 }
 
 function createItem(item) {
@@ -24,6 +25,29 @@ function createItem(item) {
 
   return clone;
 }
+
+function getTasksFromDOM() {
+  const itemsNamesElements = document.querySelectorAll(".to-do__item-text");
+  const tasks = [];
+
+  itemsNamesElements.forEach((element) => {
+    tasks.push(element.textContent);
+  });
+
+  return tasks;
+}
+
+function saveTasks(tasks) {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+formElement.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const newItem = createItem(inputElement.value);
+  listElement.prepend(newItem);
+  inputElement.value = "";
+  saveTasks(getTasksFromDOM());
+});
 
 loadTasks().forEach((item) => {
   listElement.append(createItem(item));
