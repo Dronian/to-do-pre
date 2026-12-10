@@ -38,12 +38,19 @@ function createItem(item) {
   });
 
   editButton.addEventListener("click", () => {
-    textElement.setAttribute("contenteditable", "true");
+    textElement.contentEditable = "true";
     textElement.focus();
   });
 
+  textElement.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      textElement.blur();
+    }
+  });
+
   textElement.addEventListener("blur", () => {
-    textElement.setAttribute("contenteditable", "false");
+    textElement.contentEditable = "false";
     saveTasks(getTasksFromDOM());
   });
 
@@ -67,7 +74,13 @@ function saveTasks(tasks) {
 
 formElement.addEventListener("submit", (event) => {
   event.preventDefault();
-  const newItem = createItem(inputElement.value);
+  const itemName = inputElement.value.trim();
+
+  if (!itemName) {
+    return;
+  }
+
+  const newItem = createItem(itemName);
   listElement.prepend(newItem);
   inputElement.value = "";
   saveTasks(getTasksFromDOM());
